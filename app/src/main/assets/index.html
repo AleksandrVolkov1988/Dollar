@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#bfffff">
+<title>Доллары</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { min-width:320px; background:#bff; user-select:none; padding:35px 0 20px; color:#fff; font-weight:bold; font-family: sans-serif; }
+.container { width:100%; max-width:420px; margin:0 auto; padding:16px; font-size:30px; font-weight:bold; font-family:"Arial Narrow",sans-serif; color:#033; }
+.line { min-height:58px; display:flex; align-items:center; white-space:nowrap; }
+input { background:#fff; width:76px; height:50px; font-size:32px; font-weight:bold; font-family:inherit; border:1px solid #000; border-radius:3px; color:#000; text-align:center; padding:0 2px; margin-left:auto; }
+.unit { font-size:23px; margin-left:7px; }
+#inputKyrs { margin-top:38px; }
+#inputKyrs input { width:120px; }
+#rasschetat { margin:42px auto 0; color:#000; font-size:34px; border:2px solid #044; border-radius:5px; width:100%; max-width:300px; text-align:center; background:#fff; padding:8px 2px; }
+#rasschetat:active { background:#0ff; color:#fff; box-shadow:0 0 10px 3px rgba(0,255,255,.8),0 0 25px 8px rgba(0,255,255,.5); }
+#divresult { margin-top:38px; color:#000; font-size:clamp(42px, 13vw, 60px); overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="line"><span>100$</span><input type="number" id="input1" inputmode="decimal" min="0"><span class="unit">шт.</span></div>
+  <div class="line"><span>50$</span><input type="number" id="input2" inputmode="decimal" min="0"><span class="unit">шт.</span></div>
+  <div class="line"><span>20$</span><input type="number" id="input3" inputmode="decimal" min="0"><span class="unit">шт.</span></div>
+  <div class="line"><span>10$</span><input type="number" id="input4" inputmode="decimal" min="0"><span class="unit">шт.</span></div>
+  <div class="line" id="inputKyrs"><span>КУРС</span><input type="number" id="input5" inputmode="decimal" step="any"></div>
+  <div id="rasschetat" role="button" tabindex="0">Рассчитать</div>
+  <div id="divresult"><span id="result">0</span> грн.</div>
+</div>
+<script>
+function calculate() {
+  const result = (
+    (Number(document.querySelector('#input1').value) || 0) * 100 +
+    (Number(document.querySelector('#input2').value) || 0) * 50 +
+    (Number(document.querySelector('#input3').value) || 0) * 20 +
+    (Number(document.querySelector('#input4').value) || 0) * 10
+  ) * (Number(document.querySelector('#input5').value) || 0) / 100;
+  document.querySelector('#result').textContent = result.toLocaleString('ru-RU', {maximumFractionDigits: 2});
+}
+document.querySelector('#rasschetat').addEventListener('click', calculate);
+document.querySelector('#rasschetat').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') calculate(); });
+</script>
+</body>
+</html>
